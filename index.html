@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HERSPACE – AI-Assisted Women’s Safety, Rights and Empowerment Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              900: '#351832',
+              800: '#4A2545',
+              700: '#60325A',
+              600: '#784671',
+              500: '#94618D',
+              100: '#F2EBF2',
+              50: '#F8F4F8'
+            },
+            lavender: {
+              300: '#CBB8DC',
+              200: '#E2D4EC',
+              100: '#EFE7F4',
+              50: '#F7F3FA'
+            },
+            blush: {
+              400: '#D895A5',
+              300: '#E7B6C1',
+              200: '#F2D2DA',
+              100: '#F8E4E9',
+              50: '#FCF3F5'
+            },
+            beige: {
+              200: '#EAE0D5',
+              100: '#F3ECE4',
+              50: '#F9F5F0'
+            },
+            ink: '#2E222F',
+            muted: '#665668'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #2E222F;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .hero-surface {
+      background: linear-gradient(135deg, #FCF8F5 0%, #F5ECF7 52%, #F9EAEF 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 184, 220, 0.45);
+    }
+    .card-hover {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(74, 37, 69, 0.16);
+      border-color: #CBB8DC;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-link {
+      position: relative;
+      white-space: nowrap;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #4A2545;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .modal-backdrop {
+      background: rgba(46, 34, 47, 0.5);
+      backdrop-filter: blur(4px);
+    }
+    .subtle-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .subtle-scrollbar::-webkit-scrollbar-track {
+      background: #F7F3FA;
+    }
+    .subtle-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBB8DC;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lavender-200 selection:text-plum-900">
+
+  <!-- Emergency Quick Bar -->
+  <div class="bg-plum-900 text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-blush-300 shrink-0"></i>
+        <span class="font-medium tracking-wide text-blush-100">Official India Helplines (Tap to copy):</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-copy="112" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>112</span><span class="text-blush-200 hidden sm:inline">Emergency</span>
+        </button>
+        <button type="button" data-copy="181" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>181</span><span class="text-blush-200 hidden sm:inline">Women</span>
+        </button>
+        <button type="button" data-copy="14490" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>14490</span><span class="text-blush-200 hidden sm:inline">NCW</span>
+        </button>
+        <button type="button" data-copy="1930" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>1930</span><span class="text-blush-200 hidden sm:inline">Cyber Fraud</span>
+        </button>
+        <button type="button" data-copy="15100" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>15100</span><span class="text-blush-200 hidden md:inline">Legal Aid</span>
+        </button>
+        <button type="button" data-copy="14416" class="copy-helpline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 transition font-medium">
+          <span>14416</span><span class="text-blush-200 hidden md:inline">Tele-MANAS</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-lavender-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-plum-800 to-plum-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-blush-100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9.5 11.5a2.5 2.5 0 0 1 5 0c0 2-2.5 3.5-2.5 3.5S9.5 13.5 9.5 11.5z" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-2xl font-bold tracking-tight text-plum-900 leading-none">HERSPACE</span>
+            <span class="block text-[10px] tracking-[0.14em] uppercase text-plum-600 font-medium">Resource Hub · 2026</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-plum-800" aria-label="Primary">
+          <a href="#home" class="nav-link hover:text-plum-900 transition">Home</a>
+          <a href="#explore" class="nav-link hover:text-plum-900 transition">Explore</a>
+          <a href="#pillars" class="nav-link hover:text-plum-900 transition">Pillars</a>
+          <a href="#ai-assist" class="nav-link hover:text-plum-900 transition">AI Assist</a>
+          <a href="#insights" class="nav-link hover:text-plum-900 transition">Insights</a>
+          <a href="#about" class="nav-link hover:text-plum-900 transition">About</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="quickSearchBtn" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lavender-50 hover:bg-lavender-100 border border-lavender-200 text-xs font-medium text-plum-800 transition">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-plum-600"></i>
+            <span>Search hub</span>
+          </button>
+          <a href="#ai-assist" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-plum-800 hover:bg-plum-900 text-white text-xs font-semibold tracking-wide transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush-200"></i>
+            <span>AI Demo</span>
+          </a>
+          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-plum-800 hover:bg-lavender-100 transition" aria-label="Open menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-lavender-200 bg-white px-4 py-3 space-y-1">
+      <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">Home</a>
+      <a href="#explore" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">Explore Resources</a>
+      <a href="#pillars" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">Six Core Pillars</a>
+      <a href="#ai-assist" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">AI-Assisted Demo</a>
+      <a href="#insights" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">Excel Analysis & Insights</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-plum-900 hover:bg-lavender-50">About & Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Welcome Banner -->
+    <section id="home" class="hero-surface relative overflow-hidden border-b border-lavender-200/70">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-lavender-200/40 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-blush-200/40 blur-3xl"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-lavender-200 shadow-sm text-xs font-medium text-plum-800">
+              <span class="w-2 h-2 rounded-full bg-blush-400"></span>
+              <span>College Project · 2026 · Academic Edition</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-plum-900 leading-[1.08] tracking-tight">
+              Informed. Protected. <span class="text-plum-600 italic font-semibold">Empowered.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              <strong class="text-plum-900 font-semibold">HERSPACE</strong> is an AI-assisted digital resource hub designed to make verified information about women’s safety, legal rights, digital privacy, financial independence, career education, and wellness simpler to discover and act upon.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#explore" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-plum-800 hover:bg-plum-900 text-white text-sm font-semibold shadow-md shadow-plum-900/15 transition">
+                <span>Explore Resources</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#ai-assist" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-lavender-50 border border-lavender-300 text-plum-900 text-sm font-semibold transition">
+                <i data-lucide="sparkles" class="w-4 h-4 text-plum-600"></i>
+                <span>Try AI Query Demo</span>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-lavender-200/80 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-plum-900">6</p>
+                <p class="text-xs text-muted">Core Pillars</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-plum-900" id="heroResourceCount">18</p>
+                <p class="text-xs text-muted">Curated Guides &amp; Portals</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-plum-900">30</p>
+                <p class="text-xs text-muted">Illustrative Study Records</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-plum-900/10 border border-white/80 bg-white">
+              <img
+                src="assets/images/hero-banner.png"
+                alt="HERSPACE abstract editorial illustration symbolizing women's protection, knowledge, and digital empowerment"
+                class="w-full h-auto object-cover max-h-[420px]"
+              />
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto glass-card rounded-2xl p-3.5 sm:p-4 shadow-md flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blush-100 text-plum-800 flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs leading-snug">
+                  <p class="font-semibold text-plum-900">Project by Manraina Shaw</p>
+                  <p class="text-muted">Mentored by Mr Hrishikesh · 2026</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Purpose Banner -->
+    <section class="bg-white py-12 border-b border-beige-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-lavender-50 border border-lavender-200/70">
+            <div class="w-9 h-9 rounded-xl bg-white border border-lavender-200 flex items-center justify-center text-plum-700 mb-3">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+            </div>
+            <h2 class="text-sm font-semibold text-plum-900 mb-1">Centralised Access</h2>
+            <p class="text-xs text-muted leading-relaxed">Brings scattered Indian helplines, legal rights portals, cybercrime reporting, financial tools, and wellness guides into one calm, navigable space.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-blush-50 border border-blush-200/70">
+            <div class="w-9 h-9 rounded-xl bg-white border border-blush-200 flex items-center justify-center text-plum-700 mb-3">
+              <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+            </div>
+            <h2 class="text-sm font-semibold text-plum-900 mb-1">AI-Assisted Clarity</h2>
+            <p class="text-xs text-muted leading-relaxed">Demonstrates how AI workflows can categorise queries, simplify dense official guidelines, and surface the right verified resource faster.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-beige-50 border border-beige-200/90">
+            <div class="w-9 h-9 rounded-xl bg-white border border-beige-200 flex items-center justify-center text-plum-700 mb-3">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            </div>
+            <h2 class="text-sm font-semibold text-plum-900 mb-1">Data-Informed Structure</h2>
+            <p class="text-xs text-muted leading-relaxed">Pairs resource curation with an Excel-based academic analysis of 30 illustrative fictional records to model awareness gaps and user needs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filterable Resource Explorer -->
+    <section id="explore" class="py-16 sm:py-20 bg-beige-50/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.16em] text-plum-600 font-semibold mb-2">Interactive Directory</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum-900">Search &amp; Explore Verified Resources</h2>
+            <p class="text-sm text-muted mt-2">Filter by pillar or search by keyword (for example, <em>POSH</em>, <em>cybercrime</em>, <em>181</em>, <em>budgeting</em>, <em>SWAYAM</em>, or <em>mental health</em>). Click any card for action checklists and official links.</p>
+          </div>
+          <div class="text-xs text-muted font-medium">
+            Showing <span id="visibleResourceCount" class="font-bold text-plum-900">0</span> of <span id="totalResourceCount" class="font-bold text-plum-900">0</span> resources
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-lavender-200 shadow-sm mb-8 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-plum-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="search"
+                id="resourceSearch"
+                placeholder="Search helplines, rights, portals, courses, health guides..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-lavender-50/70 border border-lavender-200 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-plum-500/30 focus:border-plum-600 transition"
+                aria-label="Search resources"
+              />
+            </div>
+            <button type="button" id="clearSearchBtn" class="px-4 py-2.5 rounded-xl bg-beige-100 hover:bg-beige-200 text-xs font-semibold text-plum-900 transition shrink-0">
+              Reset Filters
+            </button>
+          </div>
+
+          <div id="categoryFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter resources by category">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Resource Cards Grid -->
+        <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="noResourcesState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-lavender-300">
+          <i data-lucide="search-x" class="w-8 h-8 text-plum-400 mx-auto mb-2"></i>
+          <p class="text-sm font-semibold text-plum-900">No matching resources found</p>
+          <p class="text-xs text-muted mt-1">Try a broader keyword or select “All Pillars”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Core Pillars Deep-Dive -->
+    <section id="pillars" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.16em] text-plum-600 font-semibold mb-2">Knowledge Architecture</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum-900">Six Pillars of HERSPACE</h2>
+          <p class="text-sm text-muted mt-2">Each pillar pairs clear awareness guidance with verified Indian public portals and emergency support pathways.</p>
+        </div>
+
+        <div id="pillarCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-Assisted Information Section -->
+    <section id="ai-assist" class="py-16 sm:py-20 bg-gradient-to-b from-lavender-50 via-white to-blush-50/60 border-y border-lavender-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.16em] text-plum-600 font-semibold mb-2">AI Integration Framework</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum-900">How AI Assists the Resource Hub</h2>
+            <p class="text-sm text-muted mt-2">HERSPACE is designed around responsible, transparent AI assistance—helping users navigate verified information without replacing legal, medical, or emergency professionals.</p>
+          </div>
+          <div class="inline-flex items-start gap-2.5 max-w-sm p-3.5 rounded-xl bg-white border border-blush-300 shadow-sm text-xs">
+            <i data-lucide="info" class="w-4 h-4 text-plum-700 shrink-0 mt-0.5"></i>
+            <p class="text-muted leading-snug">
+              <strong class="text-plum-900">Transparency Note:</strong> No external AI API is connected on this static GitHub Pages site. The interactive box below is a <strong class="text-plum-800">working client-side rule-based demonstration</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 AI Roles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="p-5 rounded-2xl bg-white border border-lavender-200 card-hover">
+            <div class="w-9 h-9 rounded-xl bg-lavender-100 text-plum-800 flex items-center justify-center mb-3">
+              <i data-lucide="folder-tree" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-plum-900 mb-1">Organise Information</h3>
+            <p class="text-xs text-muted leading-relaxed">Structures helplines, laws, schemes, and learning guides into clean, searchable categories with consistent metadata.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-lavender-200 card-hover">
+            <div class="w-9 h-9 rounded-xl bg-blush-100 text-plum-800 flex items-center justify-center mb-3">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-plum-900 mb-1">Summarise in Plain Language</h3>
+            <p class="text-xs text-muted leading-relaxed">Condenses dense official documents and procedures into calm, step-by-step action checklists.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-lavender-200 card-hover">
+            <div class="w-9 h-9 rounded-xl bg-beige-100 text-plum-800 flex items-center justify-center mb-3">
+              <i data-lucide="tags" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-plum-900 mb-1">Categorise User Queries</h3>
+            <p class="text-xs text-muted leading-relaxed">Identifies intent keywords in everyday questions and routes them to the most relevant pillar.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-lavender-200 card-hover">
+            <div class="w-9 h-9 rounded-xl bg-plum-100 text-plum-800 flex items-center justify-center mb-3">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-plum-900 mb-1">Discover Relevant Support</h3>
+            <p class="text-xs text-muted leading-relaxed">Highlights official portals, toll-free numbers, and adjacent guides users might otherwise miss.</p>
+          </div>
+        </div>
+
+        <!-- Working Demo vs Live API Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive Query Categoriser Demo -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-lavender-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Working Local Demo
+                </span>
+                <span class="text-xs text-muted">Client-side JavaScript matcher</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold text-plum-900 mb-1">Try the Query Categoriser &amp; Summariser</h3>
+            <p class="text-xs text-muted mb-4">Type a question in plain language or select a sample prompt to see how HERSPACE classifies intent and pulls verified resources.</p>
+
+            <form id="aiDemoForm" class="flex flex-col sm:flex-row gap-2.5 mb-3">
+              <input
+                type="text"
+                id="aiQueryInput"
+                placeholder="e.g., How do I report online harassment or a fake profile?"
+                class="flex-1 px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-plum-500/30 focus:border-plum-600"
+              />
+              <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-plum-800 hover:bg-plum-900 text-white text-sm font-semibold transition shrink-0">
+                <i data-lucide="wand-2" class="w-4 h-4"></i>
+                <span>Analyse Query</span>
+              </button>
+            </form>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] text-muted self-center mr-1">Try:</span>
+              <button type="button" class="sample-query px-2.5 py-1 rounded-full bg-beige-100 hover:bg-lavender-100 text-[11px] font-medium text-plum-800 transition" data-query="Someone is stalking me online and sent threats">Online harassment</button>
+              <button type="button" class="sample-query px-2.5 py-1 rounded-full bg-beige-100 hover:bg-lavender-100 text-[11px] font-medium text-plum-800 transition" data-query="How to file a workplace harassment complaint under POSH?">Workplace safety</button>
+              <button type="button" class="sample-query px-2.5 py-1 rounded-full bg-beige-100 hover:bg-lavender-100 text-[11px] font-medium text-plum-800 transition" data-query="I want to learn budgeting and saving basics">Financial literacy</button>
+              <button type="button" class="sample-query px-2.5 py-1 rounded-full bg-beige-100 hover:bg-lavender-100 text-[11px] font-medium text-plum-800 transition" data-query="Free online courses and government job portals">Career &amp; skills</button>
+              <button type="button" class="sample-query px-2.5 py-1 rounded-full bg-beige-100 hover:bg-lavender-100 text-[11px] font-medium text-plum-800 transition" data-query="Feeling overwhelmed and need free mental health counselling">Health support</button>
+            </div>
+
+            <div id="aiDemoOutput" class="rounded-2xl bg-lavender-50/70 border border-lavender-200 p-4 sm:p-5 space-y-3">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Architecture Distinction Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 sm:p-6 rounded-3xl bg-white border border-lavender-200 shadow-sm">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="layers" class="w-4 h-4 text-plum-700"></i>
+                <h3 class="text-sm font-semibold text-plum-900">Prototype vs. Live AI Architecture</h3>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                  <p class="font-semibold text-emerald-900 mb-1">1. Currently Active: Rule-Based Demo</p>
+                  <p class="text-emerald-900/80 leading-relaxed">Runs 100% locally in your browser via JavaScript keyword scoring. Zero API keys, zero paid services, fully private, and GitHub Pages ready.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-beige-50 border border-beige-200">
+                  <p class="font-semibold text-plum-900 mb-1">2. Planned Extension: Live AI API (RAG)</p>
+                  <p class="text-muted leading-relaxed">Requires a secure backend proxy calling an LLM API grounded strictly in verified government portals, with citations and safety guardrails.</p>
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-lavender-100 flex items-start gap-2 text-[11px] text-muted">
+                <i data-lucide="shield-check" class="w-4 h-4 text-plum-600 shrink-0 mt-0.5"></i>
+                <span>In an immediate physical emergency, always bypass digital tools and dial <strong class="text-plum-900">112</strong> or <strong class="text-plum-900">181</strong> directly.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Excel Analysis & Project Insights Section -->
+    <section id="insights" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.16em] text-plum-600 font-semibold mb-2">Excel Analysis &amp; Project Research</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum-900">Project Insights (30 Fictional Records)</h2>
+            <p class="text-sm text-muted mt-2">Interactive visual summary replicating the Excel-based analysis developed for the HERSPACE college project report and presentation.</p>
+          </div>
+          <button type="button" id="downloadCsvBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-lavender-100 hover:bg-lavender-200 text-plum-900 text-xs font-semibold transition shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download 30-Record CSV</span>
+          </button>
+        </div>
+
+        <!-- Mandatory Illustrative Data Disclaimer -->
+        <div class="mb-8 p-4 rounded-2xl bg-blush-50 border border-blush-200 flex items-start gap-3">
+          <i data-lucide="flask-conical" class="w-5 h-5 text-plum-700 shrink-0 mt-0.5"></i>
+          <div class="text-xs sm:text-sm leading-relaxed">
+            <strong class="text-plum-900">Illustrative Dataset Notice:</strong> The 30 records analysed below are <strong>fictional academic sample data</strong> created exclusively to demonstrate Excel modelling, chart visualisation, and needs-assessment methodology. They are <strong>not actual survey results</strong> and should not be cited as empirical statistics.
+          </div>
+        </div>
+
+        <!-- Dynamic KPIs -->
+        <div id="insightsKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <div class="lg:col-span-1 bg-beige-50/70 rounded-2xl p-5 border border-beige-200 flex flex-col">
+            <h3 class="text-sm font-semibold text-plum-900 mb-0.5">Primary Need Distribution</h3>
+            <p class="text-[11px] text-muted mb-4">Share of 30 illustrative records by topic</p>
+            <div class="relative h-64 w-full flex-1">
+              <canvas id="pillarDistChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-beige-50/70 rounded-2xl p-5 border border-beige-200 flex flex-col">
+            <h3 class="text-sm font-semibold text-plum-900 mb-0.5">Self-Reported Awareness Level by Pillar</h3>
+            <p class="text-[11px] text-muted mb-4">Grouped count (Low / Moderate / High) across the 30 fictional records</p>
+            <div class="relative h-64 w-full flex-1">
+              <canvas id="awarenessChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 bg-lavender-50/60 rounded-2xl p-5 border border-lavender-200 flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-semibold text-plum-900 mb-0.5">Preferred Information Format by Age Group</h3>
+                <p class="text-[11px] text-muted">Illustrative breakdown showing why concise checklists and mobile-first hubs matter</p>
+              </div>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="formatAgeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dataset Table -->
+        <div class="bg-white rounded-2xl border border-lavender-200 overflow-hidden shadow-sm">
+          <div class="p-4 sm:p-5 border-b border-lavender-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-lavender-50/40">
+            <div>
+              <h3 class="text-sm font-semibold text-plum-900">Illustrative Dataset Preview (n = 30)</h3>
+              <p class="text-[11px] text-muted">Filter records by primary need or awareness level</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="tablePillarFilter" class="px-3 py-1.5 rounded-lg bg-white border border-lavender-200 text-xs text-plum-900 focus:outline-none focus:ring-2 focus:ring-plum-500/20">
+                <option value="all">All Pillars</option>
+              </select>
+              <select id="tableAwarenessFilter" class="px-3 py-1.5 rounded-lg bg-white border border-lavender-200 text-xs text-plum-900 focus:outline-none focus:ring-2 focus:ring-plum-500/20">
+                <option value="all">All Awareness</option>
+                <option value="Low">Low</option>
+                <option value="Moderate">Moderate</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-80 subtle-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-beige-50 sticky top-0 z-10 text-plum-900 font-semibold border-b border-beige-200">
+                <tr>
+                  <th class="py-2.5 px-4">ID</th>
+                  <th class="py-2.5 px-4">Age Group</th>
+                  <th class="py-2.5 px-4">Setting</th>
+                  <th class="py-2.5 px-4">Primary Need</th>
+                  <th class="py-2.5 px-4">Awareness</th>
+                  <th class="py-2.5 px-4">Digital Comfort (1–5)</th>
+                  <th class="py-2.5 px-4">Preferred Format</th>
+                </tr>
+              </thead>
+              <tbody id="datasetTableBody" class="divide-y divide-lavender-100 text-muted">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="px-4 py-2.5 bg-beige-50/70 border-t border-beige-200 text-[11px] text-muted flex flex-wrap justify-between gap-2">
+            <span>Showing <strong id="tableRowCount" class="text-plum-900">30</strong> of 30 fictional records</span>
+            <span>Excel Formula Equivalent: COUNTIF / COUNTIFS / AVERAGE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact Section -->
+    <section id="about" class="py-16 sm:py-20 bg-beige-50/80 border-t border-beige-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- About Project -->
+          <div class="lg:col-span-6 space-y-5 reveal">
+            <p class="text-xs uppercase tracking-[0.16em] text-plum-600 font-semibold">About the Project</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum-900">Designed for Clarity, Dignity &amp; Access</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              <strong class="text-plum-900">HERSPACE – AI-Assisted Women’s Safety, Rights and Empowerment Resource Hub</strong> is a 2026 college project that demonstrates how structured web design, verified public resources, Excel-based research modelling, and transparent AI assistance can come together to support women’s everyday awareness.
+            </p>
+            <p class="text-sm text-muted leading-relaxed">
+              Rather than replacing official institutions or pretending to run unconfigured AI services, this hub focuses on reliable Indian portals, honest prototype labelling, and calm, mobile-first usability that complements the accompanying project report and presentation.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-lavender-200">
+                <p class="text-[11px] uppercase tracking-wider text-plum-500 font-semibold mb-1">Project Owner</p>
+                <p class="text-sm font-semibold text-plum-900">Manraina Shaw</p>
+                <p class="text-xs text-muted mt-0.5">Academic Year 2026</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-lavender-200">
+                <p class="text-[11px] uppercase tracking-wider text-plum-500 font-semibold mb-1">Project Mentor</p>
+                <p class="text-sm font-semibold text-plum-900">Mr Hrishikesh</p>
+                <p class="text-xs text-muted mt-0.5">Faculty Supervision</p>
+              </div>
+            </div>
+
+            <a href="https://github.com/manrainashaw/HERSPACE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-plum-900 hover:bg-plum-800 text-white text-xs font-semibold transition shadow-sm">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>View GitHub Repository</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+            </a>
+          </div>
+
+          <!-- Feedback / Contact Form (Client-Side Demo) -->
+          <div class="lg:col-span-6 reveal">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-lavender-200 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="font-display text-2xl font-bold text-plum-900">Feedback &amp; Suggest a Resource</h3>
+                <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-lavender-100 text-plum-800">Static Demo Form</span>
+              </div>
+              <p class="text-xs text-muted mb-5">Have feedback on HERSPACE or a verified public resource to include? Submit a note below (stored locally in your browser session for demonstration).</p>
+
+              <form id="contactForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contactName" class="block text-xs font-medium text-plum-900 mb-1">Your Name</label>
+                    <input type="text" id="contactName" required placeholder="e.g., Ananya Sen" class="w-full px-3.5 py-2.5 rounded-xl bg-lavender-50/60 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-plum-500/30" />
+                  </div>
+                  <div>
+                    <label for="contactTopic" class="block text-xs font-medium text-plum-900 mb-1">Topic</label>
+                    <select id="contactTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-lavender-50/60 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-plum-500/30">
+                      <option value="Resource Suggestion">Suggest an Official Resource</option>
+                      <option value="Project Feedback">Project Presentation Feedback</option>
+                      <option value="Collaboration">Academic Collaboration</option>
+                      <option value="Issue Report">Report a Link Issue</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="contactMessage" class="block text-xs font-medium text-plum-900 mb-1">Message</label>
+                  <textarea id="contactMessage" rows="3" required placeholder="Share your suggestion or comment..." class="w-full px-3.5 py-2.5 rounded-xl bg-lavender-50/60 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-plum-500/30 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-plum-800 hover:bg-plum-900 text-white text-sm font-semibold transition">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Submit Feedback</span>
+                </button>
+              </form>
+
+              <div id="contactSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <p class="font-semibold flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                  Feedback recorded locally (demo mode)
+                </p>
+                <p id="contactSuccessText" class="mt-1 text-emerald-800/90"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-plum-900 text-lavender-100 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-blush-200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <span class="font-display text-2xl font-bold text-white tracking-tight">HERSPACE</span>
+          </div>
+          <p class="text-xs text-lavender-200/85 leading-relaxed max-w-sm">
+            AI-Assisted Women’s Safety, Rights and Empowerment Resource Hub. A 2026 university project created by <strong class="text-white">Manraina Shaw</strong> under the mentorship of <strong class="text-white">Mr Hrishikesh</strong>.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-blush-200 mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-xs text-lavender-200/90">
+            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+            <li><a href="#explore" class="hover:text-white transition">Explore Resources</a></li>
+            <li><a href="#pillars" class="hover:text-white transition">Six Core Pillars</a></li>
+            <li><a href="#ai-assist" class="hover:text-white transition">AI Integration Demo</a></li>
+            <li><a href="#insights" class="hover:text-white transition">Excel Analysis (30 Records)</a></li>
+            <li><a href="#about" class="hover:text-white transition">About &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-blush-200 mb-3">Official India Portals</h4>
+          <ul class="space-y-2 text-xs text-lavender-200/90">
+            <li><a href="https://ncwwomenhelpline.ncw.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">NCW Women Helpline (14490)</a></li>
+            <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">National Cyber Crime Portal (1930)</a></li>
+            <li><a href="https://shebox.wcd.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">SHe-Box (POSH Act Portal)</a></li>
+            <li><a href="https://nalsa.gov.in/womens-assistance/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">NALSA Assistance for Women (15100)</a></li>
+            <li><a href="https://telemanas.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Tele-MANAS Mental Health (14416)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-lavender-200/75">
+        <p>© 2026 HERSPACE College Project · Manraina Shaw · Mentor: Mr Hrishikesh.</p>
+        <p>Academic resource hub — always verify live policies on official government portals.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resource Detail Modal -->
+  <div id="resourceModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-lavender-200">
+      <div class="p-6 sm:p-7 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modalBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-lavender-100 text-plum-800 mb-2"></span>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-plum-900 leading-tight"></h3>
+          </div>
+          <button type="button" id="closeModalBtn" class="p-2 rounded-full bg-lavender-50 hover:bg-lavender-100 text-plum-800 transition shrink-0" aria-label="Close modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p id="modalSummary" class="text-sm text-muted leading-relaxed"></p>
+
+        <div id="modalHelplineWrap" class="hidden p-3.5 rounded-xl bg-blush-50 border border-blush-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs">
+            <i data-lucide="phone-call" class="w-4 h-4 text-plum-700"></i>
+            <span>Helpline: <strong id="modalHelpline" class="text-plum-900"></strong></span>
+          </div>
+          <button type="button" id="modalCopyHelpline" class="px-3 py-1 rounded-full bg-white border border-blush-300 text-[11px] font-semibold text-plum-800 hover:bg-blush-100 transition">Copy</button>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-plum-700 mb-2">Key Action Guidelines</h4>
+          <ul id="modalChecklist" class="space-y-2 text-xs text-ink"></ul>
+        </div>
+
+        <div class="pt-4 border-t border-lavender-100 flex flex-wrap items-center justify-between gap-3">
+          <span id="modalSource" class="text-[11px] text-muted"></span>
+          <a id="modalLink" href="https://ncwwomenhelpline.ncw.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-plum-800 hover:bg-plum-900 text-white text-xs font-semibold transition">
+            <span>Visit Official Portal</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-plum-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="check" class="w-3.5 h-3.5 text-blush-300"></i>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // HERSPACE DATA (Verified Official India Links + 30 Illustrative Records)
+    // =========================================================================
+    const PILLARS = [
+      {
+        id: 'safety',
+        name: "Women's Safety",
+        icon: 'shield-check',
+        accentBg: 'bg-blush-50',
+        accentBorder: 'border-blush-200',
+        badgeClass: 'bg-blush-100 text-plum-900',
+        description: 'Personal safety awareness, immediate emergency response numbers, and official national support services across India.',
+        highlights: [
+          'Emergency Response Support System (112) & Women Helpline (181)',
+          'NCW round-the-clock psychological counselling & referrals (14490)',
+          'Personal safety checklist: live location sharing & trusted contacts',
+          'Access to One Stop Centres (OSCs) & District Protection Officers'
+        ],
+        officialLabel: 'NCW Women Helpline',
+        officialUrl: 'https://ncwwomenhelpline.ncw.gov.in/'
+      },
+      {
+        id: 'privacy',
+        name: 'Digital Privacy',
+        icon: 'lock',
+        accentBg: 'bg-lavender-50',
+        accentBorder: 'border-lavender-200',
+        badgeClass: 'bg-lavender-100 text-plum-900',
+        description: 'Cybersecurity hygiene, countering online harassment or impersonation, and step-by-step cybercrime reporting in India.',
+        highlights: [
+          'Two-factor authentication, strong passphrases & social privacy audits',
+          'Preserving screenshots, URLs, and chat logs as digital evidence',
+          'Report cyberstalking & online financial fraud at cybercrime.gov.in',
+          'Call 1930 immediately for unauthorised online financial transactions'
+        ],
+        officialLabel: 'National Cyber Crime Portal',
+        officialUrl: 'https://cybercrime.gov.in/'
+      },
+      {
+        id: 'legal',
+        name: "Legal Awareness & Rights",
+        icon: 'scale',
+        accentBg: 'bg-beige-50',
+        accentBorder: 'border-beige-200',
+        badgeClass: 'bg-beige-100 text-plum-900',
+        description: 'Core legal protections, workplace safety rights under the POSH Act, and free legal aid pathways for women.',
+        highlights: [
+          'POSH Act, 2013: safe workplaces & online complaints via SHe-Box',
+          'Free legal representation & advice through NALSA (Toll-free 15100)',
+          'State, District & Taluk Legal Services Authorities (SLSA/DLSA/TLSC)',
+          'Online complaint tracking & policy monitoring via NCW'
+        ],
+        officialLabel: 'SHe-Box Portal (MWCD)',
+        officialUrl: 'https://shebox.wcd.gov.in/'
+      },
+      {
+        id: 'finance',
+        name: 'Financial Literacy',
+        icon: 'wallet',
+        accentBg: 'bg-plum-50',
+        accentBorder: 'border-lavender-200',
+        badgeClass: 'bg-plum-100 text-plum-900',
+        description: 'Practical banking awareness, independent budgeting, small savings habits, and regulated financial education tools.',
+        highlights: [
+          'Understanding KYC, savings accounts, UPI hygiene & OTP safety',
+          '50/30/20 budgeting framework & building a personal emergency fund',
+          'Free multilingual handbooks via NCFE (RBI, SEBI, IRDAI, PFRDA)',
+          'Recognizing online scams, fictitious emails & unauthorised lending apps'
+        ],
+        officialLabel: 'NCFE Financial Literacy',
+        officialUrl: 'https://ncfe.org.in/'
+      },
+      {
+        id: 'career',
+        name: 'Career & Education',
+        icon: 'graduation-cap',
+        accentBg: 'bg-lavender-50',
+        accentBorder: 'border-lavender-200',
+        badgeClass: 'bg-lavender-100 text-plum-900',
+        description: 'Free skill development, higher-education certifications, career counselling, and official government employment portals.',
+        highlights: [
+          'Skill India Digital Hub (SIDH) for IT, AI, marketing & vocational skills',
+          'SWAYAM courses from IITs & central universities with certificates',
+          'National Career Service (NCS) jobseeker portal & CV builder (1514)',
+          'Lifelong learning pathways balancing studies, work & family goals'
+        ],
+        officialLabel: 'Skill India Digital Hub',
+        officialUrl: 'https://www.skillindiadigital.gov.in/'
+      },
+      {
+        id: 'health',
+        name: 'Health Education',
+        icon: 'heart-pulse',
+        accentBg: 'bg-blush-50',
+        accentBorder: 'border-blush-200',
+        badgeClass: 'bg-blush-100 text-plum-900',
+        description: 'General wellness literacy, preventive check-ups, mental health support, and reliable public health information.',
+        highlights: [
+          '24/7 free, confidential mental health counselling via Tele-MANAS (14416)',
+          'Balanced nutrition, sleep hygiene, iron & preventive health awareness',
+          'Official public health campaigns & advisories from MoHFW',
+          'Stress management techniques & knowing when to consult a clinician'
+        ],
+        officialLabel: 'Tele-MANAS (MoHFW)',
+        officialUrl: 'https://telemanas.mohfw.gov.in/'
+      }
+    ];
+
+    const RESOURCES = [
+      {
+        id: 'r1',
+        pillar: 'safety',
+        title: 'ERSS-112 & Women Helpline 181',
+        source: 'myScheme · Govt. of India',
+        helpline: '112 / 181',
+        url: 'https://www.myscheme.gov.in/schemes/whl-181',
+        summary: 'All-India integrated emergency response (112) and dedicated 24/7 Women Helpline (181) connecting callers with local support services, police, and guidance.',
+        checklist: [
+          'Save 112 and 181 on speed dial for immediate emergency access.',
+          'State your current landmark or address clearly when connected.',
+          'Use 181 for information on nearby support services and shelter referrals.'
+        ],
+        tags: ['emergency', 'police', '181', '112', 'helpline', 'safety', 'danger', 'violence', 'crisis']
+      },
+      {
+        id: 'r2',
+        pillar: 'safety',
+        title: 'NCW Women Helpline (14490)',
+        source: 'National Commission for Women',
+        helpline: '14490',
+        url: 'https://ncwwomenhelpline.ncw.gov.in/',
+        summary: 'Round-the-clock helpline operated by NCW providing digital complaint registration, psychological counselling, and referrals to Police, Hospitals, DLSA, and One Stop Centres.',
+        checklist: [
+          'Available for women and girls above 18 seeking distress support.',
+          'Provides referrals to One Stop Crisis Centres (OSCs) and Protection Officers.',
+          'Offers trained psychological counsellor support over the phone.'
+        ],
+        tags: ['ncw', '14490', 'counselling', 'domestic violence', 'harassment', 'one stop centre', 'safety']
+      },
+      {
+        id: 'r3',
+        pillar: 'safety',
+        title: 'Personal Safety Awareness Checklist',
+        source: 'HERSPACE Safety Guide',
+        helpline: '112',
+        url: 'https://ncwapps.nic.in/',
+        summary: 'Everyday preparedness practices for commuting, college campuses, solo travel, and unfamiliar environments without creating fear or restriction.',
+        checklist: [
+          'Share live location selectively with a trusted friend or family member on late commutes.',
+          'Verify cab registration numbers and keep driver details accessible.',
+          'Identify well-lit public spaces, campus help desks, and nearby transit hubs.'
+        ],
+        tags: ['commute', 'travel', 'campus', 'checklist', 'personal safety', 'safety', 'tips']
+      },
+      {
+        id: 'r4',
+        pillar: 'privacy',
+        title: 'National Cyber Crime Reporting Portal',
+        source: 'Ministry of Home Affairs',
+        helpline: '1930',
+        url: 'https://cybercrime.gov.in/',
+        summary: 'Official Government of India portal to report online financial fraud, cyberstalking, online harassment, identity theft, impersonation, and crimes involving women.',
+        checklist: [
+          'Take clear screenshots of messages, profile URLs, and transaction IDs first.',
+          'Never delete harassing emails, chats, or call logs before filing.',
+          'Save the acknowledgement number to track your complaint status online.'
+        ],
+        tags: ['cybercrime', 'cyberstalking', 'harassment', 'impersonation', 'fake profile', 'online', 'privacy', 'fraud', '1930']
+      },
+      {
+        id: 'r5',
+        pillar: 'privacy',
+        title: 'Sanchar Saathi Portal',
+        source: 'Dept. of Telecommunications',
+        helpline: '1930',
+        url: 'https://sancharsaathi.gov.in/',
+        summary: 'Official citizen-centric portal by DoT for telecom security, awareness against fraudulent communications, and reporting misuse of mobile connections.',
+        checklist: [
+          'Review mobile connections registered in your name periodically.',
+          'Never share OTPs, banking PINs, or remote device access with unknown callers.',
+          'Report suspected telecom fraud prompts promptly through official channels.'
+        ],
+        tags: ['telecom', 'mobile', 'otp', 'scam', 'sanchar saathi', 'sim', 'privacy', 'cybersecurity']
+      },
+      {
+        id: 'r6',
+        pillar: 'privacy',
+        title: 'Digital Privacy & Account Hygiene',
+        source: 'HERSPACE Cybersecurity Guide',
+        helpline: '',
+        url: 'https://cybercrime.gov.in/',
+        summary: 'Foundational cybersecurity steps to lock down social accounts, email, messaging apps, and personal photos against unauthorised access.',
+        checklist: [
+          'Enable two-factor authentication (2FA) using an authenticator app where possible.',
+          'Use unique passphrases for email, banking, and social media accounts.',
+          'Audit app permissions (camera, microphone, location) once every quarter.'
+        ],
+        tags: ['password', '2fa', 'social media', 'cybersecurity', 'privacy', 'tips', 'account']
+      },
+      {
+        id: 'r7',
+        pillar: 'legal',
+        title: 'SHe-Box (POSH Act, 2013)',
+        source: 'Ministry of Women & Child Dev.',
+        helpline: '',
+        url: 'https://shebox.wcd.gov.in/',
+        summary: 'Online complaint management system for workplace sexual harassment covering both government and private sectors, routing complaints to the appropriate authority.',
+        checklist: [
+          'Keep a valid email ID and mobile number ready for OTP verification.',
+          'Document dates, times, locations, and any witnesses or messages.',
+          'Explore the portal’s awareness repository on Internal & Local Committees.'
+        ],
+        tags: ['posh', 'workplace', 'she-box', 'shebox', 'office', 'harassment', 'legal', 'rights', 'complaint']
+      },
+      {
+        id: 'r8',
+        pillar: 'legal',
+        title: 'NALSA Free Legal Aid for Women',
+        source: 'National Legal Services Authority',
+        helpline: '15100',
+        url: 'https://nalsa.gov.in/womens-assistance/',
+        summary: 'Free legal representation, counsel, and POSH awareness handbooks provided via State, District, and Taluk Legal Services Authorities and Legal Aid Clinics.',
+        checklist: [
+          'Dial 15100 to speak with a Panel Lawyer about your legal options.',
+          'Apply online or walk into your nearest District Legal Services Authority (DLSA).',
+          'Keep the Diary Number safely to track your legal aid application.'
+        ],
+        tags: ['nalsa', 'legal aid', 'free lawyer', '15100', 'dlsa', 'rights', 'court', 'legal']
+      },
+      {
+        id: 'r9',
+        pillar: 'legal',
+        title: 'NCW Cells & Complaint Monitoring',
+        source: 'National Commission for Women',
+        helpline: '14490',
+        url: 'https://ncwapps.nic.in/',
+        summary: 'Overview of NCW specialised units including the Complaint & Investigation Cell, Legal Cell, NRI Cell, Women Safety Cell, and Capacity Building Cell.',
+        checklist: [
+          'Check NCW FAQs before submitting an online written complaint.',
+          'Legal Cell reviews constitutional safeguards and women’s legal rights.',
+          'NRI Cell coordinates cross-agency support for NRI marital disputes.'
+        ],
+        tags: ['ncw', 'legal', 'rights', 'investigation', 'nri', 'safety cell', 'government']
+      },
+      {
+        id: 'r10',
+        pillar: 'finance',
+        title: 'NCFE Financial Literacy Hub',
+        source: 'NCFE (RBI / SEBI / IRDAI / PFRDA)',
+        helpline: '',
+        url: 'https://ncfe.org.in/',
+        summary: 'Not-for-profit financial education portal offering free handbooks in English, Hindi, and regional languages on banking, planning, insurance, and consumer protection.',
+        checklist: [
+          'Start with the E-Learning modules on money, transactions, and safety nets.',
+          'Download regional-language financial education handbooks for personal study.',
+          'Review investor protection and grievance redressal basics before investing.'
+        ],
+        tags: ['ncfe', 'finance', 'financial literacy', 'saving', 'budgeting', 'insurance', 'investing', 'banking']
+      },
+      {
+        id: 'r11',
+        pillar: 'finance',
+        title: 'RBI Financial Education Booklets',
+        source: 'Reserve Bank of India',
+        helpline: '',
+        url: 'https://www.rbi.org.in/financialeducation/fame.aspx',
+        summary: 'Official RBI awareness literature covering KYC basics, digital banking security, UPI hygiene, responsible borrowing, and the power of compounding.',
+        checklist: [
+          'Understand KYC documentation and keep nominee details updated.',
+          'Follow digital transaction security rules—never approve unknown UPI collect requests.',
+          'Compare formal borrowing terms and repayment schedules before taking credit.'
+        ],
+        tags: ['rbi', 'banking', 'upi', 'kyc', 'credit', 'budget', 'compounding', 'finance', 'money']
+      },
+      {
+        id: 'r12',
+        pillar: 'finance',
+        title: 'Personal Budgeting & Independence Guide',
+        source: 'HERSPACE Money Guide',
+        helpline: '',
+        url: 'https://ncfe.org.in/',
+        summary: 'Simple starter framework for students and early-career women to track income, automate small savings, and build an emergency cushion.',
+        checklist: [
+          'Allocate monthly income across Essentials (50%), Wants (30%), and Savings (20%) as a flexible baseline.',
+          'Aim gradually for an emergency fund covering 3–6 months of core expenses.',
+          'Maintain personal visibility over your own bank account and passwords.'
+        ],
+        tags: ['budgeting', 'saving', 'emergency fund', 'independence', 'student money', 'finance']
+      },
+      {
+        id: 'r13',
+        pillar: 'career',
+        title: 'Skill India Digital Hub (SIDH)',
+        source: 'Ministry of Skill Development',
+        helpline: '',
+        url: 'https://www.skillindiadigital.gov.in/',
+        summary: 'Free courses and skill development schemes spanning IT, AI, digital marketing, coding, and vocational job roles with nationwide access.',
+        checklist: [
+          'Filter courses by sector skill council and flexible online format.',
+          'Pair short digital-skill certificates with hands-on portfolio projects.',
+          'Use the Skill India Map to locate authorised training centres nearby.'
+        ],
+        tags: ['skill india', 'sidh', 'courses', 'training', 'career', 'ai', 'coding', 'upskilling']
+      },
+      {
+        id: 'r14',
+        pillar: 'career',
+        title: 'SWAYAM Free University Courses',
+        source: 'Govt. of India Education Portal',
+        helpline: '',
+        url: 'https://swayam.gov.in/',
+        summary: 'India’s national online learning platform featuring free courses from IITs, central universities, AICTE, CEC, and NCERT with optional recognised certificates.',
+        checklist: [
+          'Browse categories including Tech, Humanities, Law, Commerce, and Health Sciences.',
+          'Check whether your college permits academic credit transfer for SWAYAM courses.',
+          'Learn at your own pace and download lecture materials for exam prep.'
+        ],
+        tags: ['swayam', 'education', 'college', 'certificate', 'free courses', 'career', 'learning']
+      },
+      {
+        id: 'r15',
+        pillar: 'career',
+        title: 'National Career Service (NCS)',
+        source: 'Ministry of Labour & Employment',
+        helpline: '1514',
+        url: 'https://ncs.gov.in/',
+        summary: 'Official government employment portal offering jobseeker registration, an online CV builder, verified job listings, and career resources.',
+        checklist: [
+          'Use the official ncs.gov.in domain only to avoid fraudulent lookalike sites.',
+          'Build a clean resume using the built-in CV Builder tool.',
+          'Call toll-free 1514 for official NCS jobseeker assistance.'
+        ],
+        tags: ['ncs', 'jobs', 'employment', 'cv', 'resume', 'government portal', 'career', '1514']
+      },
+      {
+        id: 'r16',
+        pillar: 'health',
+        title: 'Tele-MANAS Mental Health Support',
+        source: 'MoHFW · NIMHANS Apex Center',
+        helpline: '14416',
+        url: 'https://telemanas.mohfw.gov.in/',
+        summary: 'Comprehensive, free, confidential 24/7 mental health care service in regional languages covering stress, anxiety, sleep disturbances, and emotional distress.',
+        checklist: [
+          'Dial 14416 or 1-800-891-4416 anytime to speak with a trained counsellor.',
+          'Covers exam stress, workplace burnout, anxiety, and emotional well-being.',
+          'Video consultations and official mobile app resources are also available.'
+        ],
+        tags: ['tele-manas', 'mental health', 'stress', 'anxiety', 'counselling', '14416', 'health', 'wellness']
+      },
+      {
+        id: 'r17',
+        pillar: 'health',
+        title: 'Ministry of Health & Family Welfare',
+        source: 'Govt. of India',
+        helpline: '',
+        url: 'https://mohfw.gov.in/',
+        summary: 'Primary official public health portal providing verified health advisories, national programme information, and multilingual health resources.',
+        checklist: [
+          'Rely on official MoHFW updates rather than unverified social media forwards.',
+          'Switch website language easily using the built-in multilingual selector.',
+          'Locate public health campaigns and preventive healthcare notices.'
+        ],
+        tags: ['mohfw', 'public health', 'advisory', 'health', 'government', 'wellness']
+      },
+      {
+        id: 'r18',
+        pillar: 'health',
+        title: 'Preventive Wellness Basics',
+        source: 'HERSPACE Wellness Guide',
+        helpline: '',
+        url: 'https://mohfw.gov.in/',
+        summary: 'Everyday health-awareness habits supporting energy, rest, nutrition, and informed medical conversations across student and working years.',
+        checklist: [
+          'Prioritise regular sleep schedules, hydration, and iron- & calcium-rich meals.',
+          'Track recurring symptoms objectively before consulting a qualified doctor.',
+          'Use general online guides strictly for awareness—not self-diagnosis.'
+        ],
+        tags: ['nutrition', 'sleep', 'preventive', 'wellness', 'doctor', 'health', 'awareness']
+      }
+    ];
+
+    // 30 Illustrative Fictional Records (Excel Analysis Demo — NOT actual survey results)
+    const ILLUSTRATIVE_RECORDS = [
+      { id: 'HS-01', age: '18–21', setting: 'Urban', pillar: 'Digital Privacy', awareness: 'Low', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-02', age: '18–21', setting: 'Urban', pillar: "Women's Safety", awareness: 'Moderate', digitalComfort: 5, format: 'Quick Helpline Card' },
+      { id: 'HS-03', age: '22–25', setting: 'Semi-Urban', pillar: 'Career & Education', awareness: 'Moderate', digitalComfort: 4, format: 'Short Guides & Links' },
+      { id: 'HS-04', age: '18–21', setting: 'Semi-Urban', pillar: 'Financial Literacy', awareness: 'Low', digitalComfort: 3, format: 'Visual Infographics' },
+      { id: 'HS-05', age: '26–35', setting: 'Urban', pillar: 'Legal Awareness & Rights', awareness: 'Low', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-06', age: '18–21', setting: 'Urban', pillar: 'Health Education', awareness: 'High', digitalComfort: 5, format: 'Short Guides & Links' },
+      { id: 'HS-07', age: '22–25', setting: 'Urban', pillar: 'Digital Privacy', awareness: 'Moderate', digitalComfort: 5, format: 'Step-by-Step Checklists' },
+      { id: 'HS-08', age: '26–35', setting: 'Rural', pillar: 'Financial Literacy', awareness: 'Low', digitalComfort: 2, format: 'Visual Infographics' },
+      { id: 'HS-09', age: '18–21', setting: 'Semi-Urban', pillar: "Women's Safety", awareness: 'Moderate', digitalComfort: 4, format: 'Quick Helpline Card' },
+      { id: 'HS-10', age: '22–25', setting: 'Urban', pillar: 'Legal Awareness & Rights', awareness: 'Low', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-11', age: '36+', setting: 'Semi-Urban', pillar: 'Health Education', awareness: 'Moderate', digitalComfort: 3, format: 'Visual Infographics' },
+      { id: 'HS-12', age: '18–21', setting: 'Urban', pillar: 'Career & Education', awareness: 'High', digitalComfort: 5, format: 'Short Guides & Links' },
+      { id: 'HS-13', age: '22–25', setting: 'Rural', pillar: "Women's Safety", awareness: 'Low', digitalComfort: 2, format: 'Quick Helpline Card' },
+      { id: 'HS-14', age: '26–35', setting: 'Urban', pillar: 'Financial Literacy', awareness: 'Moderate', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-15', age: '18–21', setting: 'Urban', pillar: 'Digital Privacy', awareness: 'Low', digitalComfort: 4, format: 'Visual Infographics' },
+      { id: 'HS-16', age: '22–25', setting: 'Semi-Urban', pillar: 'Health Education', awareness: 'Moderate', digitalComfort: 3, format: 'Short Guides & Links' },
+      { id: 'HS-17', age: '36+', setting: 'Urban', pillar: 'Legal Awareness & Rights', awareness: 'Moderate', digitalComfort: 3, format: 'Quick Helpline Card' },
+      { id: 'HS-18', age: '18–21', setting: 'Rural', pillar: 'Career & Education', awareness: 'Low', digitalComfort: 3, format: 'Visual Infographics' },
+      { id: 'HS-19', age: '22–25', setting: 'Urban', pillar: 'Financial Literacy', awareness: 'Low', digitalComfort: 5, format: 'Short Guides & Links' },
+      { id: 'HS-20', age: '26–35', setting: 'Semi-Urban', pillar: 'Digital Privacy', awareness: 'Low', digitalComfort: 3, format: 'Step-by-Step Checklists' },
+      { id: 'HS-21', age: '18–21', setting: 'Urban', pillar: "Women's Safety", awareness: 'High', digitalComfort: 5, format: 'Quick Helpline Card' },
+      { id: 'HS-22', age: '26–35', setting: 'Urban', pillar: 'Career & Education', awareness: 'High', digitalComfort: 5, format: 'Short Guides & Links' },
+      { id: 'HS-23', age: '36+', setting: 'Rural', pillar: 'Health Education', awareness: 'Low', digitalComfort: 2, format: 'Visual Infographics' },
+      { id: 'HS-24', age: '22–25', setting: 'Urban', pillar: 'Legal Awareness & Rights', awareness: 'Moderate', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-25', age: '18–21', setting: 'Semi-Urban', pillar: 'Financial Literacy', awareness: 'Low', digitalComfort: 3, format: 'Visual Infographics' },
+      { id: 'HS-26', age: '26–35', setting: 'Urban', pillar: "Women's Safety", awareness: 'Moderate', digitalComfort: 4, format: 'Quick Helpline Card' },
+      { id: 'HS-27', age: '22–25', setting: 'Semi-Urban', pillar: 'Digital Privacy', awareness: 'Low', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-28', age: '36+', setting: 'Urban', pillar: 'Financial Literacy', awareness: 'High', digitalComfort: 4, format: 'Short Guides & Links' },
+      { id: 'HS-29', age: '18–21', setting: 'Urban', pillar: 'Legal Awareness & Rights', awareness: 'Low', digitalComfort: 4, format: 'Step-by-Step Checklists' },
+      { id: 'HS-30', age: '22–25', setting: 'Rural', pillar: 'Career & Education', awareness: 'Moderate', digitalComfort: 3, format: 'Short Guides & Links' }
+    ];
+
+    // =========================================================================
+    // STATE & UTILITIES
+    // =========================================================================
+    let activeCategory = 'all';
+    let searchTerm = '';
+    let toastTimer = null;
+    const chartInstances = {};
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMessage');
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(label || `Copied ${text}`);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || `Copied ${text}`)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function getPillarMeta(pillarId) {
+      return PILLARS.find(p => p.id === pillarId) || PILLARS[0];
+    }
+
+    // =========================================================================
+    // RENDER CATEGORY FILTERS & RESOURCE CARDS
+    // =========================================================================
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      const items = [{ id: 'all', name: 'All Pillars' }, ...PILLARS.map(p => ({ id: p.id, name: p.name }))];
+      container.innerHTML = items.map(item => {
+        const isActive = activeCategory === item.id;
+        return `
+          <button
+            type="button"
+            data-category="${item.id}"
+            class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${
+              isActive
+                ? 'bg-plum-800 text-white border-plum-800 shadow-sm'
+                : 'bg-lavender-50/70 text-plum-800 border-lavender-200 hover:bg-lavender-100'
+            }"
+            aria-pressed="${isActive}"
+          >${item.name}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryFilters();
+          renderResources();
+        });
+      });
+    }
+
+    function renderResources() {
+      const grid = document.getElementById('resourceGrid');
+      const empty = document.getElementById('noResourcesState');
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = RESOURCES.filter(r => {
+        const matchesCat = activeCategory === 'all' || r.pillar === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [r.title, r.summary, r.source, r.helpline, ...r.tags, ...r.checklist].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      document.getElementById('visibleResourceCount').textContent = filtered.length;
+      document.getElementById('totalResourceCount').textContent = RESOURCES.length;
+      document.getElementById('heroResourceCount').textContent = RESOURCES.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(r => {
+        const meta = getPillarMeta(r.pillar);
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-lavender-200/80 card-hover flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badgeClass}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                  ${meta.name}
+                </span>
+                ${r.helpline ? `<span class="text-[11px] font-semibold text-plum-700 bg-blush-50 border border-blush-200 px-2 py-0.5 rounded-full">${r.helpline}</span>` : ''}
+              </div>
+              <h3 class="text-base font-semibold text-plum-900 leading-snug mb-2">${r.title}</h3>
+              <p class="text-xs text-muted leading-relaxed mb-4">${r.summary}</p>
+            </div>
+            <div class="pt-3 border-t border-lavender-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-muted truncate">${r.source}</span>
+              <button
+                type="button"
+                data-resource-id="${r.id}"
+                class="open-modal-btn inline-flex items-center gap-1 text-xs font-semibold text-plum-800 hover:text-plum-600 shrink-0 transition"
+              >
+                <span>View Guide</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => openResourceModal(btn.dataset.resourceId));
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RENDER SIX CORE PILLAR OVERVIEW CARDS
+    // =========================================================================
+    function renderPillars() {
+      const container = document.getElementById('pillarCardsContainer');
+      container.innerHTML = PILLARS.map(p => `
+        <div class="rounded-3xl p-6 sm:p-7 ${p.accentBg} border ${p.accentBorder} card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-lavender-200 flex items-center justify-center text-plum-800 shadow-sm shrink-0">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <button type="button" data-jump-pillar="${p.id}" class="jump-pillar-btn text-[11px] font-semibold text-plum-800 bg-white/80 hover:bg-white px-3 py-1 rounded-full border border-lavender-200 transition">
+                Filter Resources
+              </button>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-plum-900 mb-2">${p.name}</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">${p.description}</p>
+            <ul class="space-y-2 mb-5">
+              ${p.highlights.map(h => `
+                <li class="flex items-start gap-2 text-xs text-ink">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-plum-600 shrink-0 mt-0.5"></i>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-black/5 flex items-center justify-between gap-2 text-xs">
+            <span class="text-muted">Official Portal:</span>
+            <a href="${p.officialUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-plum-900 hover:text-plum-600 transition">
+              <span>${p.officialLabel}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.jump-pillar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.jumpPillar;
+          renderCategoryFilters();
+          renderResources();
+          document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MODAL HANDLERS
+    // =========================================================================
+    function openResourceModal(id) {
+      const r = RESOURCES.find(item => item.id === id);
+      if (!r) return;
+      const meta = getPillarMeta(r.pillar);
+      document.getElementById('modalBadge').textContent = meta.name;
+      document.getElementById('modalTitle').textContent = r.title;
+      document.getElementById('modalSummary').textContent = r.summary;
+      document.getElementById('modalSource').textContent = `Source: ${r.source}`;
+      document.getElementById('modalLink').href = r.url;
+
+      const helplineWrap = document.getElementById('modalHelplineWrap');
+      if (r.helpline) {
+        document.getElementById('modalHelpline').textContent = r.helpline;
+        document.getElementById('modalCopyHelpline').onclick = () => copyText(r.helpline, `Copied helpline: ${r.helpline}`);
+        helplineWrap.classList.remove('hidden');
+      } else {
+        helplineWrap.classList.add('hidden');
+      }
+
+      document.getElementById('modalChecklist').innerHTML = r.checklist.map(step => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-plum-700 shrink-0 mt-0.5"></i>
+          <span class="leading-relaxed">${step}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('resourceModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeResourceModal() {
+      document.getElementById('resourceModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // AI-ASSISTED CLIENT-SIDE DEMO MATCHER (Transparent Rule-Based Prototype)
+    // =========================================================================
+    function analyseQueryDemo(rawQuery) {
+      const out = document.getElementById('aiDemoOutput');
+      const query = (rawQuery || '').trim();
+      if (!query) {
+        out.innerHTML = `
+          <div class="text-xs text-muted flex items-center gap-2">
+            <i data-lucide="message-square-text" class="w-4 h-4 text-plum-500"></i>
+            <span>Enter a question above or click a sample topic pill to preview intent categorisation and resource matching.</span>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const lower = query.toLowerCase();
+      const scores = {};
+      PILLARS.forEach(p => { scores[p.id] = 0; });
+
+      const keywordMap = {
+        safety: ['safety', 'safe', 'emergency', 'police', 'stalking', 'danger', 'threat', 'violence', 'assault', 'abuse', '181', '112', '14490', 'ncw', 'commute', 'travel', 'help'],
+        privacy: ['online', 'cyber', 'hack', 'privacy', 'password', 'otp', 'scam', 'fraud', 'fake profile', 'impersonation', 'harassment', 'blackmail', 'phishing', '1930', 'social media', 'photo', 'stalk'],
+        legal: ['legal', 'law', 'right', 'posh', 'workplace', 'office', 'complaint', 'court', 'lawyer', 'nalsa', 'she-box', 'shebox', '15100', 'dowry', 'protection'],
+        finance: ['money', 'finance', 'financial', 'bank', 'banking', 'save', 'saving', 'budget', 'budgeting', 'upi', 'kyc', 'loan', 'credit', 'invest', 'rbi', 'ncfe', 'independence'],
+        career: ['job', 'career', 'course', 'skill', 'study', 'education', 'college', 'resume', 'cv', 'swayam', 'ncs', 'employment', 'certificate', 'training', '1514'],
+        health: ['health', 'mental', 'stress', 'anxiety', 'counselling', 'counseling', 'wellness', 'sleep', 'nutrition', 'doctor', 'tele-manas', '14416', 'overwhelmed', 'period', 'depression']
+      };
+
+      Object.entries(keywordMap).forEach(([pillarId, words]) => {
+        words.forEach(w => {
+          if (lower.includes(w)) scores[pillarId] += (w.includes(' ') ? 3 : 2);
+        });
+      });
+
+      const rankedPillars = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topPillarId = rankedPillars[0][1] > 0 ? rankedPillars[0][0] : 'safety';
+      const topMeta = getPillarMeta(topPillarId);
+      const confidence = rankedPillars[0][1] > 0 ? Math.min(96, 62 + rankedPillars[0][1] * 7) : 40;
+
+      const matchedResources = RESOURCES
+        .map(r => {
+          let s = r.pillar === topPillarId ? 2 : 0;
+          r.tags.forEach(t => { if (lower.includes(t)) s += 3; });
+          if (lower.includes(r.title.toLowerCase())) s += 5;
+          return { r, s };
+        })
+        .filter(x => x.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 2)
+        .map(x => x.r);
+
+      const summaryNote = rankedPillars[0][1] > 0
+        ? `Based on keyword matching, this query maps primarily to <strong>${topMeta.name}</strong>. Start with the verified official guides below for clear, actionable next steps.`
+        : `No exact pillar keyword was matched, so this demo defaults to <strong>${topMeta.name}</strong> and emergency awareness. Try adding terms like <em>cybercrime</em>, <em>POSH</em>, <em>budgeting</em>, <em>courses</em>, or <em>mental health</em>.`;
+
+      out.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-lavender-200/80">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-muted">Detected Category:</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${topMeta.badgeClass}">
+              <i data-lucide="${topMeta.icon}" class="w-3 h-3"></i>
+              ${topMeta.name}
+            </span>
+          </div>
+          <span class="text-[11px] font-medium text-plum-700">Rule-match score: ${confidence}%</span>
+        </div>
+        <p class="text-xs text-ink leading-relaxed">${summaryNote}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          ${matchedResources.map(r => `
+            <div class="p-3 rounded-xl bg-white border border-lavender-200 flex flex-col justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-plum-900 leading-snug">${r.title}</p>
+                <p class="text-[11px] text-muted mt-0.5">${r.source}${r.helpline ? ` · ${r.helpline}` : ''}</p>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" data-demo-res="${r.id}" class="demo-res-btn text-[11px] font-semibold text-plum-800 hover:underline">Checklist</button>
+                <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-plum-600 hover:underline inline-flex items-center gap-0.5">
+                  Official Site <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      out.querySelectorAll('.demo-res-btn').forEach(btn => {
+        btn.addEventListener('click', () => openResourceModal(btn.dataset.demoRes));
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // EXCEL ANALYSIS & CHARTS (30 Illustrative Records)
+    // =========================================================================
+    function renderInsights() {
+      const total = ILLUSTRATIVE_RECORDS.length;
+      const lowCount = ILLUSTRATIVE_RECORDS.filter(r => r.awareness === 'Low').length;
+      const lowPct = Math.round((lowCount / total) * 100);
+      const avgComfort = (ILLUSTRATIVE_RECORDS.reduce((acc, r) => acc + r.digitalComfort, 0) / total).toFixed(1);
+
+      const pillarCounts = {};
+      ILLUSTRATIVE_RECORDS.forEach(r => { pillarCounts[r.pillar] = (pillarCounts[r.pillar] || 0) + 1; });
+      const topPillarEntry = Object.entries(pillarCounts).sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById('insightsKpis').innerHTML = `
+        <div class="p-4 sm:p-5 rounded-2xl bg-lavender-50 border border-lavender-200">
+          <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Sample Size</p>
+          <p class="font-display text-3xl font-bold text-plum-900 mt-1">${total}</p>
+          <p class="text-[11px] text-plum-700 mt-0.5">Fictional Excel records</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-blush-50 border border-blush-200">
+          <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Low Awareness Share</p>
+          <p class="font-display text-3xl font-bold text-plum-900 mt-1">${lowPct}%</p>
+          <p class="text-[11px] text-plum-700 mt-0.5">${lowCount} of ${total} illustrative entries</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-beige-50 border border-beige-200">
+          <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Avg. Digital Comfort</p>
+          <p class="font-display text-3xl font-bold text-plum-900 mt-1">${avgComfort}<span class="text-lg font-sans font-normal text-muted">/5</span></p>
+          <p class="text-[11px] text-plum-700 mt-0.5">Illustrative readiness score</p>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-plum-50 border border-lavender-200">
+          <p class="text-[11px] font-medium text-muted uppercase tracking-wide">Most Frequent Need</p>
+          <p class="text-sm sm:text-base font-bold text-plum-900 mt-2 leading-tight">${topPillarEntry[0]}</p>
+          <p class="text-[11px] text-plum-700 mt-1">${topPillarEntry[1]} records (tied/top)</p>
+        </div>
+      `;
+
+      // Populate table pillar dropdown
+      const pillarSel = document.getElementById('tablePillarFilter');
+      const uniquePillars = [...new Set(ILLUSTRATIVE_RECORDS.map(r => r.pillar))];
+      uniquePillars.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        pillarSel.appendChild(opt);
+      });
+
+      renderDatasetTable();
+      buildCharts(uniquePillars);
+    }
+
+    function renderDatasetTable() {
+      const pFilter = document.getElementById('tablePillarFilter').value;
+      const aFilter = document.getElementById('tableAwarenessFilter').value;
+      const rows = ILLUSTRATIVE_RECORDS.filter(r =>
+        (pFilter === 'all' || r.pillar === pFilter) &&
+        (aFilter === 'all' || r.awareness === aFilter)
+      );
+
+      document.getElementById('tableRowCount').textContent = rows.length;
+      document.getElementById('datasetTableBody').innerHTML = rows.map(r => {
+        const badgeStyle = r.awareness === 'Low'
+          ? 'bg-blush-100 text-plum-900'
+          : r.awareness === 'Moderate'
+          ? 'bg-lavender-100 text-plum-900'
+          : 'bg-emerald-50 text-emerald-800';
+        return `
+          <tr class="hover:bg-lavender-50/40 transition">
+            <td class="py-2.5 px-4 font-semibold text-plum-900">${r.id}</td>
+            <td class="py-2.5 px-4">${r.age}</td>
+            <td class="py-2.5 px-4">${r.setting}</td>
+            <td class="py-2.5 px-4 text-ink font-medium">${r.pillar}</td>
+            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeStyle}">${r.awareness}</span></td>
+            <td class="py-2.5 px-4">${r.digitalComfort} / 5</td>
+            <td class="py-2.5 px-4">${r.format}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function buildCharts(pillarNames) {
+      if (typeof Chart === 'undefined') return;
+      Object.values(chartInstances).forEach(c => c.destroy());
+
+      Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+      Chart.defaults.color = '#665668';
+
+      const shortLabels = pillarNames.map(n =>
+        n.replace('Legal Awareness & Rights', 'Legal Rights')
+         .replace('Career & Education', 'Career & Edu')
+         .replace('Financial Literacy', 'Finance')
+         .replace('Health Education', 'Health')
+         .replace("Women's Safety", 'Safety')
+         .replace('Digital Privacy', 'Privacy')
+      );
+
+      // Chart 1: Primary Need Doughnut
+      const distData = pillarNames.map(p => ILLUSTRATIVE_RECORDS.filter(r => r.pillar === p).length);
+      chartInstances.dist = new Chart(document.getElementById('pillarDistChart'), {
+        type: 'doughnut',
+        data: {
+          labels: shortLabels,
+          datasets: [{
+            data: distData,
+            backgroundColor: ['#4A2545', '#94618D', '#D895A5', '#CBB8DC', '#B89F8D', '#E7B6C1'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } }
+          },
+          cutout: '58%'
+        }
+      });
+
+      // Chart 2: Awareness Level by Pillar (Stacked Bar)
+      const lowArr = pillarNames.map(p => ILLUSTRATIVE_RECORDS.filter(r => r.pillar === p && r.awareness === 'Low').length);
+      const modArr = pillarNames.map(p => ILLUSTRATIVE_RECORDS.filter(r => r.pillar === p && r.awareness === 'Moderate').length);
+      const highArr = pillarNames.map(p => ILLUSTRATIVE_RECORDS.filter(r => r.pillar === p && r.awareness === 'High').length);
+
+      chartInstances.awareness = new Chart(document.getElementById('awarenessChart'), {
+        type: 'bar',
+        data: {
+          labels: shortLabels,
+          datasets: [
+            { label: 'Low', data: lowArr, backgroundColor: '#D895A5', borderRadius: 4 },
+            { label: 'Moderate', data: modArr, backgroundColor: '#B594CB', borderRadius: 4 },
+            { label: 'High', data: highArr, backgroundColor: '#4A2545', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#EFE7F4' } }
+          },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Chart 3: Preferred Format by Age Group
+      const ages = ['18–21', '22–25', '26–35', '36+'];
+      const formats = ['Step-by-Step Checklists', 'Quick Helpline Card', 'Short Guides & Links', 'Visual Infographics'];
+      const formatColors = ['#4A2545', '#D895A5', '#94618D', '#D9C8B8'];
+
+      chartInstances.formatAge = new Chart(document.getElementById('formatAgeChart'), {
+        type: 'bar',
+        data: {
+          labels: ages.map(a => `Age ${a}`),
+          datasets: formats.map((f, i) => ({
+            label: f,
+            data: ages.map(a => ILLUSTRATIVE_RECORDS.filter(r => r.age === a && r.format === f).length),
+            backgroundColor: formatColors[i],
+            borderRadius: 5
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#E2D4EC' } }
+          },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function downloadIllustrativeCsv() {
+      const headers = ['Record_ID', 'Age_Group', 'Setting', 'Primary_Need', 'Awareness_Level', 'Digital_Comfort_1to5', 'Preferred_Format', 'Dataset_Note'];
+      const lines = [headers.join(',')];
+      ILLUSTRATIVE_RECORDS.forEach(r => {
+        lines.push([
+          r.id,
+          r.age,
+          r.setting,
+          `"${r.pillar}"`,
+          r.awareness,
+          r.digitalComfort,
+          `"${r.format}"`,
+          '"Illustrative Fictional Record (Not Actual Survey)"'
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HERSPACE_30_Illustrative_Records.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded 30-record illustrative CSV');
+    }
+
+    // =========================================================================
+    // INITIALISATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderResources();
+      renderPillars();
+      analyseQueryDemo('How do I report online harassment or a fake profile?');
+      renderInsights();
+
+      // Search & reset
+      const searchInput = document.getElementById('resourceSearch');
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderResources();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchTerm = '';
+        activeCategory = 'all';
+        searchInput.value = '';
+        renderCategoryFilters();
+        renderResources();
+      });
+
+      document.getElementById('quickSearchBtn').addEventListener('click', () => {
+        document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => searchInput.focus(), 450);
+      });
+
+      // Emergency Helpline copy buttons
+      document.querySelectorAll('.copy-helpline').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const num = btn.dataset.copy;
+          copyText(num, `Helpline ${num} copied`);
+        });
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // AI Demo Form & sample pills
+      document.getElementById('aiDemoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        analyseQueryDemo(document.getElementById('aiQueryInput').value);
+      });
+      document.querySelectorAll('.sample-query').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.query;
+          document.getElementById('aiQueryInput').value = q;
+          analyseQueryDemo(q);
+        });
+      });
+
+      // Dataset table filters & CSV download
+      document.getElementById('tablePillarFilter').addEventListener('change', renderDatasetTable);
+      document.getElementById('tableAwarenessFilter').addEventListener('change', renderDatasetTable);
+      document.getElementById('downloadCsvBtn').addEventListener('click', downloadIllustrativeCsv);
+
+      // Modal close
+      document.getElementById('closeModalBtn').addEventListener('click', closeResourceModal);
+      document.getElementById('resourceModal').addEventListener('click', (e) => {
+        if (e.target.id === 'resourceModal') closeResourceModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeResourceModal();
+      });
+
+      // Contact form (client-side demo)
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const topic = document.getElementById('contactTopic').value;
+        const msg = document.getElementById('contactMessage').value.trim();
+        try {
+          const saved = JSON.parse(localStorage.getItem('herspace_demo_feedback') || '[]');
+          saved.push({ name, topic, msg, timestamp: new Date().toISOString() });
+          localStorage.setItem('herspace_demo_feedback', JSON.stringify(saved));
+        } catch (err) {}
+        document.getElementById('contactSuccessText').textContent = `Thank you, ${name}. Your note under "${topic}" was saved locally for this demonstration.`;
+        document.getElementById('contactSuccess').classList.remove('hidden');
+        e.target.reset();
+        showToast('Feedback saved locally (demo)');
+      });
+
+      // Reveal animation on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
